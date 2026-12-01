@@ -1,0 +1,14 @@
+<!doctype html><html><head><title>HS mock</title><style>
+body{margin:0;background:#0c111b;color:#fff;font-family:Arial}
+.player-base{position:relative;width:960px;height:540px;margin:30px;background:#000}
+.player-base video{width:100%;height:100%}
+.ctrl{position:absolute;left:0;right:0;bottom:0;height:80px;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:0 20px}
+</style></head><body>
+<div class="player-base"><div class="shaka-video-container" style="position:absolute;inset:0"><video autoplay muted src="/media/a.webm"></video></div>
+<div class="ctrl"><button id="fs">fs</button></div></div>
+<script>
+const v=document.querySelector('video');
+// This mock player caps speed at 4x, like a service that rejects 5x.
+v.addEventListener('ratechange',()=>{ if(v.playbackRate>4) v.playbackRate=4; });
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.querySelector('.player-base').requestFullscreen();};
+</script></body></html>

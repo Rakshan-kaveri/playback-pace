@@ -1,0 +1,42 @@
+<!doctype html><html><head><title>YT mock</title><style>
+body{margin:0;background:#0f0f0f;color:#fff;font-family:Roboto,Arial}
+.ytp-button{width:48px;height:100%;background:none;border:none;color:#fff;opacity:.9;cursor:pointer;padding:0;font-size:16px}
+.ytp-button:hover{opacity:1}
+#movie_player{position:relative;width:854px;height:480px;background:#000;overflow:hidden;margin:20px}
+#movie_player video{width:100%;height:100%}
+#movie_player:fullscreen{width:100vw;height:100vh}
+.ytp-chrome-bottom{position:absolute;left:12px;right:12px;bottom:0;height:48px;transition:opacity .25s}
+.ytp-autohide .ytp-chrome-bottom{opacity:0}
+.ytp-chrome-controls{display:flex;justify-content:space-between;height:48px}
+.ytp-right-controls{display:flex;height:48px}
+.ytp-settings-menu{display:none;position:absolute;right:12px;bottom:60px;background:#222;padding:8px}
+.ytp-menuitem{padding:6px 16px;cursor:pointer}
+</style></head><body>
+<div id="inline-preview-player" class="html5-video-player" style="width:320px;height:180px;margin:20px"><video id="preview" src="/media/b.webm" muted autoplay loop style="width:320px;height:180px"></video></div>
+<div id="movie_player" class="html5-video-player">
+  <div class="html5-video-container"><video class="html5-main-video" autoplay></video></div>
+  <div class="ytp-settings-menu"><div class="ytp-menuitem" id="rate15">1.5</div></div>
+  <div class="ytp-chrome-bottom"><div class="ytp-chrome-controls">
+    <div class="ytp-left-controls"><button class="ytp-play-button ytp-button">▶</button></div>
+    <div class="ytp-right-controls"><button class="ytp-subtitles-button ytp-button">CC</button><button class="ytp-settings-button ytp-button">⚙</button><button class="ytp-fullscreen-button ytp-button">⛶</button></div>
+  </div></div>
+</div>
+<script>
+let ytRate=1; window.__pauseToggles=0; window.__log=[];
+const P=document.getElementById('movie_player');
+const V=()=>P.querySelector('video.html5-main-video');
+function load(src){const v=V(); v.src=src; v.muted=true; v.play().catch(()=>{});
+  v.addEventListener('loadedmetadata',()=>{setTimeout(()=>{V().playbackRate=ytRate;},50);setTimeout(()=>{V().playbackRate=ytRate;},700);},{once:true});}
+load('/media/a.webm');
+P.querySelector('.ytp-settings-button').onclick=()=>{const m=P.querySelector('.ytp-settings-menu');m.style.display=m.style.display==='block'?'none':'block';};
+document.getElementById('rate15').onclick=()=>{ytRate=1.5;V().playbackRate=1.5;P.querySelector('.ytp-settings-menu').style.display='none';};
+P.querySelector('.ytp-fullscreen-button').onclick=()=>{document.fullscreenElement?document.exitFullscreen():P.requestFullscreen();};
+P.addEventListener('click',e=>{if(e.target.tagName==='VIDEO'||e.target===P){window.__pauseToggles++;}});
+window.ytNext=(replace)=>{history.pushState({},'', '/watch?v=next'+Date.now());
+  if(replace){const old=V();const nv=document.createElement('video');nv.className='html5-main-video';nv.autoplay=true;old.replaceWith(nv);}
+  else{V().playbackRate=1;}
+  load('/media/b.webm'); document.dispatchEvent(new Event('yt-navigate-finish'));};
+window.ytAd=()=>{P.classList.add('ad-showing');const v=V();v.src='/media/ad.webm';v.play().catch(()=>{});v.playbackRate=1;
+  setTimeout(()=>{window.__adRate=V().playbackRate;P.classList.remove('ad-showing');load('/media/a.webm');},1500);};
+window.ytReset=()=>{V().playbackRate=1;};
+</script></body></html>

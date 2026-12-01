@@ -1,0 +1,32 @@
+<!doctype html><html><head><title>NF mock</title><style>
+body{margin:0;background:#000;color:#fff;font-family:Arial}
+.watch-video{position:relative;width:100vw;height:100vh;overflow:hidden}
+.watch-video--player-view{position:absolute;inset:0}
+[data-uia=video-canvas]{position:absolute;inset:0}
+video{width:100%;height:100%}
+.controls{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.seek{position:absolute;left:24px;right:24px;bottom:90px;height:6px;background:#e50914}
+.btns{position:absolute;left:24px;right:24px;bottom:20px;height:50px;display:flex;justify-content:flex-end;gap:16px}
+.btns button{width:50px;height:50px}
+.speedmenu{display:none;position:absolute;right:120px;bottom:90px;background:#222;padding:10px}
+.subs{position:absolute;left:0;right:0;bottom:160px;text-align:center;font-size:28px}
+</style></head><body><div id="app"></div>
+<script>
+function render(){
+  const app=document.getElementById('app');
+  if(location.pathname.startsWith('/watch')){
+    app.innerHTML=`<div class="watch-video"><div class="watch-video--player-view"><div data-uia="video-canvas"><video autoplay muted src="/media/a.webm"></video></div>
+    <div class="subs">Subtitle line goes here in the middle</div>
+    <div class="controls"><div class="seek"></div><div class="btns"><button data-uia="control-speed">spd</button><button data-uia="control-fullscreen">fs</button></div>
+    <div class="speedmenu"><div data-uia="playback-speed-1.5" id="nf15">1.5x</div></div></div></div></div>`;
+    app.querySelector('[data-uia=control-speed]').onclick=()=>{const m=app.querySelector('.speedmenu');m.style.display='block';};
+    app.querySelector('#nf15').onclick=()=>{app.querySelector('video').playbackRate=1.5;app.querySelector('.speedmenu').style.display='none';};
+    app.querySelector('[data-uia=control-fullscreen]').onclick=()=>{document.fullscreenElement?document.exitFullscreen():app.querySelector('.watch-video').requestFullscreen();};
+  } else {
+    app.innerHTML=`<h1>Browse</h1><video id="billboard" autoplay muted loop src="/media/b.webm" style="width:400px;height:225px"></video>`;
+  }
+}
+render();
+window.nfNext=()=>{history.pushState({},'','/watch/2');render();};
+window.nfBrowse=()=>{history.pushState({},'','/browse');render();};
+</script></body></html>

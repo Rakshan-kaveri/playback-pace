@@ -1,0 +1,29 @@
+/* Playback Pace — styles for the inline YouTube button (lives in YouTube's light DOM so it can
+   inherit .ytp-button height, opacity/hover treatment and the control bar's auto-hide). */
+.ytp-button.pp-yt-btn {
+  width: auto !important;
+  min-width: 48px;
+  padding: 0 6px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  vertical-align: top;
+  color: #fff;
+  font-family: "YouTube Sans", "Roboto", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+.ytp-big-mode .ytp-button.pp-yt-btn {
+  min-width: 54px;
+  font-size: 17px;
+}
+.ytp-button.pp-yt-btn:focus-visible {
+  outline: 2px solid #3ea6ff;
+  outline-offset: -4px;
+  border-radius: 6px;
+}

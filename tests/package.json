@@ -1,0 +1,1 @@
+{ "name": "playback-pace-tests", "private": true, "scripts": { "test": "node e2e.test.js" } }

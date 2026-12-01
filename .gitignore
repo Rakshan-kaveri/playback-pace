@@ -1,0 +1,5 @@
+node_modules/
+tests/site/media/
+tests/site/*.pem
+tests/results.json
+*.zip
