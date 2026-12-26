@@ -84,6 +84,7 @@
     attach(video) {
       this.video = video;
       this.adapter.onVideoChanged?.(video, this);
+      for (const fn of PP.videoListeners || []) { try { fn(video); } catch { /* feature error */ } }
       if (!video) {
         this.clearTimers();
         this.session = null;
@@ -252,7 +253,9 @@
         desired: this.desired,
         actual,
         ad,
+        height: v ? v.videoHeight || 0 : 0,
         note: this.noteText(v, ad, actual),
+        extra: Object.assign({}, ...(PP.stateProviders || []).map((fn) => { try { return fn() || {}; } catch { return {}; } })),
       };
     }
 

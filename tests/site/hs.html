@@ -10,5 +10,21 @@ body{margin:0;background:#0c111b;color:#fff;font-family:Arial}
 const v=document.querySelector('video');
 // This mock player caps speed at 4x, like a service that rejects 5x.
 v.addEventListener('ratechange',()=>{ if(v.playbackRate>4) v.playbackRate=4; });
+// Shaka-like library assigned to window.shaka, as a page would.
+window.__shaka={configs:[],selected:null};
+window.shaka={Player:class{constructor(){this.l={};this.active=360;}
+  load(){setTimeout(()=>this.fire('trackschanged'),100);return Promise.resolve();}
+  attach(){return Promise.resolve();}
+  addEventListener(n,f){(this.l[n]=this.l[n]||[]).push(f);}
+  fire(n){(this.l[n]||[]).forEach(f=>f({type:n}));}
+  getVariantTracks(){return [1080,720,480,360].map(h=>({height:h,bandwidth:h*3000,active:h===this.active}));}
+  configure(c){window.__shaka.configs.push(JSON.stringify(c));}
+  selectVariantTrack(t){this.active=t.height;window.__shaka.selected=t.height;}}};
+window.__player=new shaka.Player(); window.__player.load('x.mpd');
+window.__introClicks=0; window.__nextClicks=0;
+window.hsIntro=()=>{const b=document.createElement('button');b.textContent='Skip Intro';b.style.cssText='position:absolute;right:20px;bottom:120px';
+  b.onclick=()=>{window.__introClicks++;b.remove();};document.querySelector('.player-base').appendChild(b);};
+const nextBtn=document.createElement('button');nextBtn.setAttribute('aria-label','Next Episode');nextBtn.textContent='⏭';
+nextBtn.onclick=()=>{window.__nextClicks++;};document.querySelector('.ctrl').appendChild(nextBtn);
 document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.querySelector('.player-base').requestFullscreen();};
 </script></body></html>

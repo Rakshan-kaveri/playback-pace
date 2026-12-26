@@ -16,7 +16,7 @@ body{margin:0;background:#0f0f0f;color:#fff;font-family:Roboto,Arial}
 <div id="movie_player" class="html5-video-player">
   <div class="html5-video-container"><video class="html5-main-video" autoplay></video></div>
   <div class="ytp-settings-menu"><div class="ytp-menuitem" id="rate15">1.5</div></div>
-  <div class="ytp-chrome-bottom"><div class="ytp-chrome-controls">
+  <div class="ytp-chrome-bottom"><div class="ytp-progress-bar-container" style="position:absolute;left:0;right:0;top:-8px;height:5px"><div class="ytp-progress-bar" style="position:relative;height:5px;background:rgba(255,255,255,.3)"><div class="ytp-play-progress" style="position:absolute;left:0;top:0;bottom:0;width:30%;background:#f00"></div></div></div><div class="ytp-chrome-controls">
     <div class="ytp-left-controls"><button class="ytp-play-button ytp-button">▶</button></div>
     <div class="ytp-right-controls"><button class="ytp-subtitles-button ytp-button">CC</button><button class="ytp-settings-button ytp-button">⚙</button><button class="ytp-fullscreen-button ytp-button">⛶</button></div>
   </div></div>
@@ -39,4 +39,17 @@ window.ytNext=(replace)=>{history.pushState({},'', '/watch?v=next'+Date.now());
 window.ytAd=()=>{P.classList.add('ad-showing');const v=V();v.src='/media/ad.webm';v.play().catch(()=>{});v.playbackRate=1;
   setTimeout(()=>{window.__adRate=V().playbackRate;P.classList.remove('ad-showing');load('/media/a.webm');},1500);};
 window.ytReset=()=>{V().playbackRate=1;};
+// Player quality API (page world), like YouTube's.
+window.__q='auto'; window.__qCalls=[];
+P.getAvailableQualityLevels=()=>['hd1080','hd720','large','medium','tiny','auto'];
+P.getPlaybackQuality=()=>window.__q==='auto'?'medium':window.__q;
+P.setPlaybackQualityRange=(a,b)=>{window.__qCalls.push(a);window.__q=a;};
+P.setPlaybackQuality=(a)=>{window.__q=a;};
+P.addEventListener=(n,f)=>{HTMLElement.prototype.addEventListener.call(P,n,f);};
+// A skippable ad with YouTube's skip button.
+window.__adSkipped=0;
+window.ytSkippableAd=()=>{P.classList.add('ad-showing');const v=V();v.src='/media/ad.webm';v.play().catch(()=>{});
+  const b=document.createElement('button');b.className='ytp-skip-ad-button';b.textContent='Skip';b.style.cssText='position:absolute;right:0;bottom:80px;width:90px;height:40px';
+  b.onclick=()=>{window.__adSkipped++;b.remove();P.classList.remove('ad-showing');load('/media/a.webm');};
+  setTimeout(()=>P.appendChild(b),600);};
 </script></body></html>
