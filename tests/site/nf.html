@@ -27,6 +27,15 @@ function render(){
   }
 }
 render();
+window.__override=null; window.__nfIntro=0;
+window.addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&e.shiftKey&&(e.key==='S'||e.keyCode===83)){
+  let m=document.querySelector('.player-streams'); if(m){m.remove();return;}
+  m=document.createElement('div');m.className='player-streams';m.style.cssText='position:absolute;top:20px;left:20px;background:#222;padding:10px;z-index:9';
+  m.innerHTML='<div>Audio Bitrate<select><option>96</option><option>192</option></select></div><div>Video Bitrate / VMAF<select multiple><option>235 (320x240)</option><option>1050 (960x540)</option><option selected>1750 (1280x720)</option><option>3000 (1920x1080)</option></select></div><button>Override</button><button>Reset</button>';
+  m.querySelector('button').onclick=()=>{window.__override=[...m.querySelectorAll('select')[1].selectedOptions].map(o=>o.textContent).join('|');};
+  document.body.appendChild(m);}},true);
+window.nfIntro=()=>{const b=document.createElement('button');b.setAttribute('data-uia','player-skip-intro');b.textContent='Skip Intro';
+  b.style.cssText='position:absolute;right:40px;bottom:200px;width:120px;height:40px;z-index:5';b.onclick=()=>{window.__nfIntro++;b.remove();};document.querySelector('.watch-video').appendChild(b);};
 window.nfNext=()=>{history.pushState({},'','/watch/2');render();};
 window.nfBrowse=()=>{history.pushState({},'','/browse');render();};
 </script></body></html>
