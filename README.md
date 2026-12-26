@@ -2,13 +2,25 @@
 
 A lightweight Chrome (Manifest V3) extension for **YouTube**, **Netflix** and **JioHotstar/Hotstar**: playback speed, forced video quality, sponsor skipping and auto-skip.
 
+### On real YouTube
+
+**Skip sponsor button + sponsor markers on the progress bar** (green = sponsor, yellow = self-promo), with the `2×` speed button in the controls:
+
+![Playback Pace on YouTube: Skip sponsor button and coloured sponsor markers on the progress bar](docs/images/youtube-real-skip-sponsor.jpg)
+
+**Speed panel opened from the `2×` button:**
+
+![Playback Pace speed panel open in the YouTube player](docs/images/youtube-real-speed-panel.jpg)
+
+### More views
+
 | Speed panel in the player | Skip sponsor (like YouTube Premium) |
 |---|---|
 | ![Playback speed panel in the YouTube player](docs/images/youtube-speed-panel.png) | ![Skip sponsor button and coloured segment markers on the progress bar](docs/images/youtube-skip-sponsor.png) |
 | **Auto-skip with Undo** | **Toolbar popup with all settings** |
 | ![Toast saying "Skipped subscribe reminder" with an Undo button](docs/images/youtube-auto-skipped.png) | <img src="docs/images/popup.png" alt="Popup with speed, video quality, sponsor and auto-skip settings" width="288"> |
 
-<sub>Screenshots are of the real extension running on the mock players used by the automated tests, so the player chrome around the Playback Pace UI is simplified.</sub>
+<sub>The "More views" screenshots come from the mock players used by the automated tests, so the player around the Playback Pace UI is simplified.</sub>
 
 ## Features
 
